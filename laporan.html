@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<!-- Menandakan file ini memakai HTML5 -->
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Supaya tampilan rapi di layar HP maupun laptop -->
+    <title>Laporan &amp; Riwayat Penjualan - MyStore</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Menghubungkan file desain CSS -->
+</head>
+
+<body data-page="laporan">
+<!-- Menandakan halaman yang sedang dibuka adalah Laporan Penjualan -->
+
+    <!-- =================== MENU ATAS & NAVIGASI =================== -->
+    <header class="site-header">
+        <nav class="navbar" aria-label="Navigasi Utama">
+            <a href="index.html" class="brand">
+                <img src="logo-mystore.jpg" alt="Logo MyStore" class="brand-logo">
+                <div class="brand-text">
+                    <h1>MyStore</h1>
+                    <span>Inventory &amp; Sales Management</span>
+                </div>
+            </a>
+
+            <button type="button" id="navToggle" class="nav-toggle" aria-label="Buka Menu">&#9776;</button>
+
+            <ul id="navMenu" class="nav-menu">
+                <li>
+                    <a href="index.html" class="nav-link">
+                        Dashboard
+                        <!-- Menu ke halaman utama -->
+                    </a>
+                </li>
+                <li>
+                    <a href="produk.html" class="nav-link">
+                        Produk &amp; Stok
+                        <!-- Menu ke halaman produk -->
+                    </a>
+                </li>
+                <li>
+                    <a href="penjualan.html" class="nav-link">
+                        Kasir Penjualan
+                        <!-- Menu ke halaman kasir -->
+                    </a>
+                </li>
+                <li>
+                    <a href="laporan.html" class="nav-link active">
+                        Laporan Penjualan
+                        <!-- Menu halaman yang sedang dibuka -->
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- =================== ISI UTAMA HALAMAN =================== -->
+    <main class="main-content">
+
+        <!-- Judul halaman dan tombol Export CSV -->
+        <section class="page-header">
+            <div>
+                <h2>Laporan &amp; Riwayat Penjualan</h2>
+                <p>Rekap seluruh transaksi penjualan perlengkapan komputer beserta cetak ulang struk dan ekspor CSV.</p>
+            </div>
+            <div class="header-actions">
+                <!-- Tombol untuk mengunduh laporan ke file Excel/CSV -->
+                <button type="button" id="btnExportCSV" class="btn btn-outline">Export CSV</button>
+                <a href="penjualan.html" class="btn btn-primary">+ Transaksi Baru</a>
+            </div>
+        </section>
+
+        <!-- =================== 4 KARTU RINGKASAN LAPORAN =================== -->
+        <section class="kpi-grid" aria-label="Ringkasan Laporan Penjualan">
+            <article class="kpi-card">
+                <div>
+                    <div class="kpi-label">Total Transaksi</div>
+                    <div class="kpi-value" id="lapTotalTransaksi">0</div>
+                    <div class="kpi-sub">Sesuai filter aktif</div>
+                </div>
+                <div class="kpi-icon blue">&#129534;</div>
+            </article>
+
+            <article class="kpi-card">
+                <div>
+                    <div class="kpi-label">Total Omzet</div>
+                    <div class="kpi-value" id="lapTotalOmzet">Rp 0</div>
+                    <div class="kpi-sub">Akumulasi penjualan bersih</div>
+                </div>
+                <div class="kpi-icon green">&#128178;</div>
+            </article>
+
+            <article class="kpi-card">
+                <div>
+                    <div class="kpi-label">Item Terjual</div>
+                    <div class="kpi-value" id="lapTotalItem">0 Unit</div>
+                    <div class="kpi-sub">Jumlah barang keluar</div>
+                </div>
+                <div class="kpi-icon amber">&#128722;</div>
+            </article>
+
+            <article class="kpi-card">
+                <div>
+                    <div class="kpi-label">Rata-rata Transaksi</div>
+                    <div class="kpi-value" id="lapRataRata">Rp 0</div>
+                    <div class="kpi-sub">Nilai per transaksi</div>
+                </div>
+                <div class="kpi-icon blue">&#128202;</div>
+            </article>
+        </section>
+
+        <!-- =================== TABEL RIWAYAT TRANSAKSI =================== -->
+        <section class="card">
+            <div class="card-header">
+                <h3>Daftar Riwayat Transaksi</h3>
+                <div class="filter-bar">
+                    <!-- Kotak cari nomor invoice atau nama pembeli -->
+                    <input type="text" id="searchLaporan" class="form-control search-input" placeholder="Cari No. Invoice atau nama pelanggan...">
+                    <!-- Filter berdasarkan cara bayar -->
+                    <select id="filterMetodeLaporan" class="form-control" aria-label="Filter Metode Pembayaran">
+                        <option value="semua">Semua Metode Bayar</option>
+                        <option value="Tunai">Tunai</option>
+                        <option value="QRIS">QRIS</option>
+                        <option value="Transfer Bank">Transfer Bank</option>
+                    </select>
+                </div>
+            </div>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No. Invoice</th>
+                            <th>Tanggal</th>
+                            <th>Pelanggan</th>
+                            <th>Jumlah Item</th>
+                            <th>Metode Bayar</th>
+                            <th>Total</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbodyLaporan"></tbody>
+                    <!-- Isi tabel riwayat transaksi dibuat otomatis oleh JavaScript -->
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- =================== POP-UP STRUK BELANJA =================== -->
+    <div id="modalStruk" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalStrukTitle">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 id="modalStrukTitle">Struk Transaksi Penjualan</h3>
+                <button type="button" class="modal-close" data-close-modal="modalStruk">&times;</button>
+            </div>
+            <div class="modal-body" id="strukContent"></div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline" data-close-modal="modalStruk">Tutup</button>
+                <button type="button" class="btn btn-primary" onclick="window.print()">Cetak Struk</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =================== BAGIAN BAWAH HALAMAN =================== -->
+    <footer class="site-footer">
+        <p>&copy; 2026 <strong>MyStore</strong> &mdash; Aplikasi Inventory &amp; Sales Management Toko Perlengkapan Komputer (UAS Pemrograman Web 1).</p>
+    </footer>
+
+    <!-- Menghubungkan jQuery dan file JavaScript aplikasi -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
